@@ -1,5 +1,5 @@
 import { useState } from "react"
-import Weather from "./weather"
+import Weather from "./Weather"
 
 export default function App() {
   const [city, setCity] = useState("")
