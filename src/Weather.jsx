@@ -30,24 +30,24 @@ export default function Weather({ city }) {
     fetchWeather()
   }, [city])
 
-  if (loading) return <p className="text-lg">⏳ Memuat data...</p>
-  if (error) return <p className="text-red-400">❌ {error}</p>
+  if (loading) return <p className="text-lg text-white">⏳ Memuat data...</p>
+  if (error) return <p className="text-red-400 font-semibold">❌ {error}</p>
   if (!data) return null
 
   return (
-    <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl shadow-lg w-full max-w-md text-center">
+    <div className="bg-white/30 backdrop-blur-lg p-6 rounded-2xl shadow-lg w-80 max-w-md text-center border border-white/40">
       <h2 className="text-2xl font-bold mb-2">
         {data.name}, {data.sys.country}
       </h2>
-      <p className="text-5xl font-extrabold mb-4">{Math.round(data.main.temp)}°C</p>
-      <p className="capitalize text-lg mb-4">{data.weather[0].description}</p>
+      <p className="text-5xl font-extrabold text-sky-800 mb-4">{Math.round(data.main.temp)}°C</p>
+      <p className="capitalize text-lg text-gray-700 mb-4">{data.weather[0].description}</p>
       <img
         src={`https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`}
         alt="icon cuaca"
         className="mx-auto mb-4"
       />
 
-      <div className="grid grid-cols-2 gap-4 text-sm">
+      <div className="grid grid-cols-2 gap-4 text-sm text-gray-700">
         <div className="bg-white/20 p-3 rounded-lg">
           💧 Kelembapan <br />
           <span className="font-bold">{data.main.humidity}%</span>
